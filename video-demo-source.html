@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>FleetStudio - link your Roblox account (demo animation source)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#0b1220;font-family:Manrope,"Inter","Liberation Sans",Arial,sans-serif;color:#0b1220}
+#stage{position:relative;width:1280px;height:720px;background:radial-gradient(900px 500px at 20% 0%,#134e4a 0%,transparent 60%),radial-gradient(800px 500px at 100% 100%,#1e3a5f 0%,transparent 55%),#0b1220;overflow:hidden}
+#win{position:absolute;left:90px;top:34px;width:1100px;height:562px;border-radius:16px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
+#chrome{height:46px;background:#e8ecf3;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #d3d9e4}
+#chrome i{width:12px;height:12px;border-radius:50%;background:#c3cad8;display:block}
+#url{margin-left:14px;flex:1;height:28px;border-radius:14px;background:#fff;border:1px solid #d3d9e4;display:flex;align-items:center;padding:0 14px;font-size:13px;color:#475069;gap:8px}
+#url b{color:#0b1220;font-weight:700}
+#content{position:absolute;left:0;top:46px;width:1100px;height:516px;background:#f3f5f9;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0}
+.center{display:flex;align-items:center;justify-content:center}
+.card{background:#fff;border:1px solid #dfe4ee;border-radius:20px;box-shadow:0 10px 30px rgba(15,23,42,.08)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.logo img{width:34px;height:34px}
+.pbtn{display:flex;align-items:center;gap:12px;width:100%;height:50px;border:1px solid #d3d9e4;border-radius:14px;padding:0 16px;font-weight:700;font-size:15px;background:#fff;transition:none}
+.pbtn.hot{border-color:#0d9488;box-shadow:0 0 0 4px rgba(13,148,136,.18);background:#f0fdfa}
+.pbtn.press{transform:scale(.98)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:12px;font-weight:800;font-size:15px;border:1px solid #d3d9e4;background:#fff}
+.btn.primary{background:#0d9488;border-color:#0d9488;color:#fff}
+.btn.hot{box-shadow:0 0 0 4px rgba(13,148,136,.25)}
+.btn.press{transform:scale(.96)}
+.small{font-size:12.5px;color:#64708a}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;background:#e6f7f4;color:#0f766e}
+.badge.grey{background:#eef1f6;color:#64708a}
+/* fleetstudio app shell */
+.shell{position:absolute;inset:0;display:flex}
+.side{width:210px;background:#fff;border-right:1px solid #dfe4ee;padding:18px 14px}
+.side a{display:block;padding:10px 12px;border-radius:10px;font-weight:700;font-size:14px;color:#52607a;margin-bottom:2px}
+.side a.on{background:#e6f7f4;color:#0f766e}
+.main{flex:1;padding:30px 36px;position:relative}
+.main h1{font-size:30px;letter-spacing:-.03em;margin-bottom:6px}
+.row{display:flex;align-items:center;gap:14px}
+.acct{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;margin-bottom:12px}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#94a3b8,#64748b);display:inline-block}
+.av.r{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.av.d{background:#5865F2}
+.toast{position:absolute;right:26px;top:22px;padding:12px 18px;border-radius:12px;background:#0b1220;color:#fff;font-weight:700;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0}
+/* roblox style page (generic, illustrative) */
+.rbx{background:#e9ecf1}
+.rbx .top{height:50px;background:#232527;color:#fff;display:flex;align-items:center;padding:0 24px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.rbx .panel{width:430px;background:#fff;border-radius:10px;box-shadow:0 6px 22px rgba(0,0,0,.14);padding:26px 30px}
+.rbx h2{font-size:21px;margin-bottom:6px}
+.field{height:42px;border:1px solid #bdc3cc;border-radius:8px;display:flex;align-items:center;padding:0 12px;font-size:15px;margin-top:12px;color:#111}
+.field.f{border-color:#0d9488;box-shadow:0 0 0 3px rgba(13,148,136,.18)}
+.rbtn{height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.rbtn.blue{background:#335fff;color:#fff}
+.rbtn.grey{background:#e1e5eb;color:#232527}
+.rbtn.press{transform:scale(.97)}
+.perm{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin-top:12px;line-height:1.35}
+.perm .ic{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff;background:#16a34a}
+.perm .ic.no{background:#94a3b8}
+.note{margin-top:14px;padding:10px 12px;border-radius:8px;background:#f1f5f9;font-size:12.5px;color:#475569}
+.tag{position:absolute;right:16px;bottom:12px;font-size:11.5px;color:#64708a;background:rgba(255,255,255,.8);padding:4px 10px;border-radius:99px}
+/* cursor */
+#cursor{position:absolute;left:0;top:0;width:30px;height:30px;z-index:50;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+.ripple{position:absolute;width:20px;height:20px;border-radius:50%;border:3px solid #2dd4bf;z-index:49;opacity:0;pointer-events:none}
+/* caption */
+#cap{position:absolute;left:90px;top:604px;width:1100px;height:78px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;gap:18px;padding:0 24px;color:#fff;opacity:0}
+#cap .step{flex:none;min-width:92px;height:34px;border-radius:99px;background:#2dd4bf;color:#04211d;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;padding:0 14px;letter-spacing:.02em}
+#cap .txt{font-size:23px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+#bar{position:absolute;left:90px;top:692px;height:4px;width:1100px;background:rgba(255,255,255,.12);border-radius:3px}
+#bar i{display:block;height:100%;width:0;background:#2dd4bf;border-radius:3px}
+/* title + outro */
+.full{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;opacity:0;padding:0 120px}
+.full h1{font-size:54px;letter-spacing:-.035em;line-height:1.08;margin:18px 0 14px}
+.full p{font-size:24px;color:#b7c4d9;font-weight:600}
+.full .logo{font-size:30px;color:#fff}.full .logo img{width:46px;height:46px}
+.full ul{list-style:none;text-align:left;margin-top:12px}
+.full li{font-size:26px;font-weight:700;margin:12px 0;display:flex;gap:14px;align-items:center}
+.full li b{flex:none;width:34px;height:34px;border-radius:50%;background:#2dd4bf;color:#04211d;display:flex;align-items:center;justify-content:center;font-size:18px}
+.full .links{margin-top:26px;font-size:22px;color:#2dd4bf;font-weight:800}
+.disc{position:absolute;left:0;right:0;top:700px;line-height:16px;text-align:center;font-size:12px;color:#7b88a3}
+</style></head>
+<body><div id="stage">
+
+<div class="full" id="title"><div class="logo"><img src="../logo-mark.svg" alt="">FleetStudio</div><h1>How to link your<br>Roblox account</h1><p>Sign in with Roblox, or add it to your existing account</p></div>
+
+<div id="win">
+  <div id="chrome"><i></i><i></i><i></i><div id="url"><span>&#128274;</span><span id="urltxt"><b>fleetstudio</b>/signin</span></div></div>
+  <div id="content">
+
+    <!-- A: FleetStudio sign-in -->
+    <div class="scene center" id="sA"><div class="card" style="width:420px;padding:30px 30px 24px">
+      <div class="logo" style="justify-content:center;margin-bottom:12px"><img src="../logo-mark.svg" alt="">FleetStudio</div>
+      <div style="text-align:center;font-size:21px;font-weight:800">Sign in to FleetStudio</div>
+      <div class="small" style="text-align:center;margin:6px 0 18px">Save projects across devices and publish to the community.</div>
+      <div class="pbtn" style="margin-bottom:10px"><span class="av d" style="width:24px;height:24px"></span>Continue with Discord</div>
+      <div class="pbtn" id="bRoblox" style="margin-bottom:10px"><span style="width:24px;height:24px;border-radius:6px;background:#232527;display:inline-block;transform:rotate(12deg)"></span>Continue with Roblox</div>
+      <div class="small" style="text-align:center;margin:6px 0">or</div>
+      <div class="pbtn"><span style="width:24px;height:24px;border-radius:50%;background:#cbd5e1;display:inline-block"></span>Continue as Guest</div>
+      <div class="small" style="text-align:center;margin-top:16px">By continuing you agree to the <u>Terms of Service</u> and <u>Privacy Policy</u>.</div>
+    </div></div>
+
+    <!-- B: Roblox login + authorize -->
+    <div class="scene rbx" id="sB">
+      <div class="top">Roblox</div>
+      <div class="center" style="position:absolute;left:0;right:0;top:50px;bottom:0">
+        <div class="panel" id="rLogin" style="position:absolute">
+          <h2>Log in to Roblox</h2><div class="small">to continue to FleetStudio</div>
+          <div class="field" id="fUser"><span id="tUser"></span></div>
+          <div class="field" id="fPass"><span id="tPass" style="letter-spacing:3px"></span></div>
+          <div class="rbtn blue" id="bLogin" style="margin-top:18px">Log In</div>
+          <div class="note">You type your password only on roblox.com. FleetStudio never sees it.</div>
+        </div>
+        <div class="panel" id="rAuth" style="position:absolute;opacity:0">
+          <h2>FleetStudio would like to access your Roblox account</h2>
+          <div class="perm"><span class="ic">&#10003;</span><span>Your <b>user ID, username and display name</b></span></div>
+          <div class="perm"><span class="ic">&#10003;</span><span>Your <b>avatar image</b></span></div>
+          <div class="perm"><span class="ic no">&#10005;</span><span style="color:#64748b">Not shared: password, email, Robux, inventory</span></div>
+          <div class="row" style="margin-top:20px;gap:12px"><div class="rbtn grey" style="flex:1" id="bCancel">Cancel</div><div class="rbtn blue" style="flex:1.3" id="bAuth">Authorize</div></div>
+        </div>
+      </div>
+      <div class="tag">Illustrative - the real Roblox page may look different</div>
+    </div>
+
+    <!-- C: signed in -->
+    <div class="scene" id="sC"><div class="shell"><div class="side"><div class="logo" style="margin-bottom:20px;font-size:19px"><img src="../logo-mark.svg" alt="" style="width:28px;height:28px">FleetStudio</div><a>Home</a><a>Vehicles</a><a>Presets</a><a class="on">My Projects</a><a>Community</a><a>Help</a>
+      <div class="row" style="position:absolute;left:14px;bottom:18px"><span class="av r"></span><div><b style="font-size:14px">YourRobloxName</b><div class="small">Account &amp; settings</div></div></div></div>
+      <div class="main"><h1>My Projects</h1><div class="small" style="font-size:15px">Projects autosave while you design.</div>
+        <div class="card" style="margin-top:26px;padding:40px;text-align:center"><div style="font-size:18px;font-weight:800">No projects yet</div><div class="small" style="margin-top:6px;font-size:14px">Pick a vehicle to start your first livery.</div></div>
+        <div class="toast" id="toastC">&#10003; Signed in with Roblox</div></div></div></div>
+
+    <!-- D: account page -->
+    <div class="scene" id="sD"><div class="shell"><div class="side"><div class="logo" style="margin-bottom:20px;font-size:19px"><img src="../logo-mark.svg" alt="" style="width:28px;height:28px">FleetStudio</div><a>Home</a><a>Vehicles</a><a>Presets</a><a>My Projects</a><a>Community</a><a>Help</a>
+      <div class="row" style="position:absolute;left:14px;bottom:18px"><span class="av d"></span><div><b style="font-size:14px">YourDiscordName</b><div class="small">Account &amp; settings</div></div></div></div>
+      <div class="main"><h1>Account</h1><div style="font-weight:800;font-size:16px;margin:22px 0 12px">Connected accounts</div>
+        <div class="card acct"><div class="row"><span class="av d"></span><div><b>Discord</b><div class="small">YourDiscordName <span class="badge">Primary</span></div></div></div><div class="btn">Disconnect</div></div>
+        <div class="card acct"><div class="row"><span class="av" id="avR"></span><div><b>Roblox</b><div class="small" id="rStat">Not connected</div></div></div><div id="rAct"><div class="btn primary" id="bConnect">Connect Roblox</div></div></div>
+        <div class="small" style="margin-top:12px;font-size:13px;max-width:640px">Connecting adds another way to sign in to this same FleetStudio account. Accounts are never merged automatically.</div>
+        <div class="toast" id="toastD">&#10003; Roblox connected</div></div></div></div>
+
+  </div>
+</div>
+
+<div id="cap"><span class="step" id="capStep"></span><span class="txt" id="capTxt"></span></div>
+<div id="bar"><i id="barfill"></i></div>
+
+<div class="full" id="outro"><div class="logo"><img src="../logo-mark.svg" alt="">FleetStudio</div><h1 style="font-size:46px">You're all set</h1>
+  <ul><li><b>1</b>Roblox only shares your public profile</li><li><b>2</b>Your Roblox password is never seen by FleetStudio</li><li><b>3</b>Disconnect any time from Account</li></ul>
+  <div class="links">/link-roblox &nbsp;&middot;&nbsp; /terms &nbsp;&middot;&nbsp; /privacy</div></div>
+
+<div class="disc">Animated illustration of the sign-in flow. FleetStudio is not affiliated with, endorsed by or sponsored by Roblox.</div>
+
+<svg id="cursor" viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.8L21 10.6z" fill="#fff" stroke="#0b1220" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div class="ripple" id="rip"></div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const E = { io: (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), out: (t) => 1 - Math.pow(1 - t, 3) };
+const seg = (t, a, b, e = E.io) => (t <= a ? 0 : t >= b ? 1 : e((t - a) / (b - a)));
+const win = (t, a, b, f = .45) => Math.min(seg(t, a, a + f), 1 - seg(t, b - f, b));   // fade in/out inside [a,b]
+const TOTAL = 59.5;
+window.TOTAL = TOTAL;
+
+// ---- cursor waypoints (targets resolved from element centres, stage coordinates)
+const centre = (sel, dx = 0, dy = 0) => { const r = $(sel).getBoundingClientRect(); return [r.left + r.width / 2 + dx, r.top + r.height / 2 + dy]; };
+let PATH = []; let CLICKS = [];
+function setup() {
+  const A = centre('#bRoblox'); const L = centre('#bLogin'); const U = centre('#fUser', 60); const Au = centre('#bAuth'); const Co = centre('#bConnect');
+  // scene B panels sit at the same place; use their layout rects while visible: force-measure by temporarily showing
+  PATH = [[4.6, 1000, 560], [7.0, ...A], [8.0, ...A], [10.6, 760, 360], [11.0, ...U], [14.5, 700, 330], [15.3, ...L], [16.0, ...L], [18.0, 880, 420], [21.6, ...Au], [22.7, ...Au], [24.6, 900, 520],
+    [31.8, 980, 540], [35.0, ...Co], [36.0, ...Co], [37.6, 800, 400], [42.2, ...Au], [43.2, ...Au], [44.8, 900, 500]];
+  CLICKS = [7.9, 15.7, 22.4, 35.8, 43.0];
+}
+function curAt(t) { let a = PATH[0]; if (t <= a[0]) return [a[1], a[2]]; for (let i = 1; i < PATH.length; i++) { const b = PATH[i]; if (t <= b[0]) { const k = E.io((t - a[0]) / (b[0] - a[0])); return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; } a = b; } return [a[1], a[2]]; }
+
+const CAPS = [
+  [4, 10, 'Step 1', 'Open Sign in and choose \u201cContinue with Roblox\u201d.'],
+  [10, 16.8, 'Step 2', 'You\u2019re sent to roblox.com. Log in there \u2013 FleetStudio never sees your password.'],
+  [16.8, 25, 'Step 3', 'Review what\u2019s shared: only your public profile. Press Authorize.'],
+  [25, 31, 'Done', 'You\u2019re signed in to FleetStudio with Roblox.'],
+  [31, 37, 'Or link it', 'Already use Discord? Open Account and press \u201cConnect Roblox\u201d.'],
+  [37, 45, 'Authorize', 'Log in to Roblox if asked, then press Authorize.'],
+  [45, 52, 'Linked', 'Roblox is now linked. Sign in with either one and pick your primary.'],
+];
+window.CAPS = CAPS;
+
+const typed = (s, t, a, b) => s.slice(0, Math.round(s.length * seg(t, a, b, (x) => x)));
+function render(t) {
+  // scenes
+  const set = (id, o) => { $(id).style.opacity = o; };
+  set('#title', win(t, 0, 4, .5) ); $('#title').style.transform = `translateY(${(1 - seg(t, 0, .8, E.out)) * 14}px)`;
+  const winOp = Math.min(seg(t, 3.4, 4.2), 1 - seg(t, 52.0, 52.8));
+  $('#win').style.opacity = winOp; $('#win').style.transform = `translateY(${(1 - winOp) * 16}px) scale(${.985 + .015 * winOp})`;
+  set('#sA', win(t, 4, 10.4)); set('#sB', win(t, 10, 25.4)); set('#sC', win(t, 25, 31.4)); set('#sD', Math.min(seg(t, 31, 31.5), 1 - seg(t, 51.6, 52.4)));
+  // the account page stays up while the Roblox panel shows in between
+  $('#sB').style.opacity = Math.max(win(t, 10, 25.4), win(t, 37, 45.1)); $('#sB').style.zIndex = t > 36 && t < 45.2 ? 3 : 2;
+  set('#outro', win(t, 52, 59.5, .6));
+  // url bar
+  $('#urltxt').innerHTML = (t >= 10 && t < 25.2) || (t >= 37 && t < 44.8) ? '<b>roblox.com</b>/auth/authorize' : (t >= 31 && t < 52.5) ? '<b>fleetstudio</b>/account' : t >= 25.2 && t < 31.2 ? '<b>fleetstudio</b>/projects' : '<b>fleetstudio</b>/signin';
+  // A states
+  $('#bRoblox').classList.toggle('hot', t > 6.9 && t < 8.6); $('#bRoblox').classList.toggle('press', t > 7.9 && t < 8.15);
+  // B: login -> authorize (first pass), authorize only (second pass)
+  const second = t >= 37;
+  const loginOp = second ? 0 : 1 - seg(t, 16.3, 16.9);
+  const authOp = second ? seg(t, 37.4, 38) * (1 - seg(t, 44.1, 44.6)) : seg(t, 16.9, 17.5);
+  $('#rLogin').style.opacity = loginOp; $('#rAuth').style.opacity = authOp;
+  $('#tUser').textContent = typed('YourRobloxName', t, 11.3, 12.9); $('#tPass').textContent = '\u2022'.repeat(Math.round(10 * seg(t, 13.3, 14.4, (x) => x)));
+  $('#fUser').classList.toggle('f', t > 11.2 && t < 13.2); $('#fPass').classList.toggle('f', t > 13.2 && t < 15);
+  $('#bLogin').classList.toggle('press', t > 15.7 && t < 15.95);
+  $('#bAuth').classList.toggle('press', (t > 22.4 && t < 22.65) || (t > 43.0 && t < 43.25));
+  // C toast
+  $('#toastC').style.opacity = seg(t, 25.8, 26.3) * (1 - seg(t, 29.6, 30.2));
+  // D: connect button + state
+  const linked = t >= 45.2;
+  $('#rStat').innerHTML = linked ? 'YourRobloxName <span class="badge grey">Connected</span>' : 'Not connected';
+  $('#avR').className = 'av' + (linked ? ' r' : '');
+  $('#rAct').innerHTML = linked ? '<div class="row" style="gap:8px"><div class="btn">Make primary</div><div class="btn" style="color:#dc2626">Disconnect</div></div>' : '<div class="btn primary" id="bConnect">Connect Roblox</div>';
+  if (!linked) { $('#bConnect').classList.toggle('hot', t > 34.9 && t < 36.6); $('#bConnect').classList.toggle('press', t > 35.8 && t < 36.05); }
+  $('#toastD').style.opacity = seg(t, 45.8, 46.3) * (1 - seg(t, 49.6, 50.2));
+  // cursor + clicks
+  const [cx, cy] = curAt(t); const cur = $('#cursor');
+  const cOp = Math.min(seg(t, 4.5, 5), 1 - seg(t, 44.6, 45.2)) * (t >= 24.7 && t < 31.5 ? 0 : 1);
+  cur.style.opacity = cOp; cur.style.transform = `translate(${cx - 4}px,${cy - 3}px)`;
+  let rip = 0, rs = 0; for (const c of CLICKS) { const k = (t - c) / .55; if (k >= 0 && k <= 1) { rip = 1 - k; rs = 1 + k * 2.2; $('#rip').style.left = cx - 10 + 'px'; $('#rip').style.top = cy - 10 + 'px'; } }
+  $('#rip').style.opacity = rip; $('#rip').style.transform = `scale(${rs || 1})`;
+  // caption
+  const c = CAPS.find((x) => t >= x[0] && t < x[1]);
+  if (c) { $('#capStep').textContent = c[2]; $('#capTxt').textContent = c[3]; $('#cap').style.opacity = Math.min(seg(t, c[0], c[0] + .4), 1 - seg(t, c[1] - .35, c[1])) * 1; } else $('#cap').style.opacity = 0;
+  $('#barfill').style.width = (Math.min(1, t / TOTAL) * 100) + '%';
+}
+window.renderAt = (t) => { render(t); };
+document.fonts && document.fonts.ready.then(() => { setup(); render(0); window.READY = true; });
+if (!document.fonts) { setup(); render(0); window.READY = true; }
+</script></body></html>

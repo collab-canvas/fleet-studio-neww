@@ -1,0 +1,21 @@
+Third-party model notice
+
+image-moderation-model.onnx is the ONNX export published by Vikas Ghodke for
+Quietchip, based on Marqo/nsfw-image-detection-384. Its pinned model card
+identifies the export as Apache-2.0 licensed:
+https://huggingface.co/vikasghodke/quietchip-nsfw-tiny-onnx/tree/09dfe3d64aa7879e36258ee58513b61f50436e2d
+
+The upstream Marqo model card also identifies Apache-2.0:
+https://huggingface.co/Marqo/nsfw-image-detection-384
+
+The ONNX export repository did not include a separate license file at this
+revision. The associated Apache-2.0 license text is included as
+LICENSE-2.0.txt.
+
+Model file SHA-256:
+f224f79c4bc956b0f5c00ffc74ed5ec6accc38bb157f71178d812bb02c01d853
+
+This model only estimates adult/sexual content. It is not a copyright checker
+or a general detector for violence, hate symbols, or all policy violations.
+Its predictions can be wrong; FleetStudio refuses borderline and uncertain
+scores, but cannot guarantee detection.
